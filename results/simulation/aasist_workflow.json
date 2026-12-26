@@ -1,0 +1,146 @@
+{
+  "S5_aasist_df|P0_audio_threshold": {
+    "FAR": 0.17174,
+    "FAR_ci": 0.0017173609124831216,
+    "FRR": 0.16645684210526315,
+    "FRR_ci": 0.0008701886790289684,
+    "review_rate": 0.0,
+    "review_rate_ci": 0.0,
+    "callback_rate": 0.0,
+    "callback_rate_ci": 0.0
+  },
+  "S5_aasist_df|P1_fusion_threshold": {
+    "FAR": 0.05732,
+    "FAR_ci": 0.0029597477815789803,
+    "FRR": 0.05728105263157894,
+    "FRR_ci": 0.0006892194933095172,
+    "review_rate": 0.0,
+    "review_rate_ci": 0.0,
+    "callback_rate": 0.0,
+    "callback_rate_ci": 0.0
+  },
+  "S5_aasist_df|P2_risk_based": {
+    "FAR": 0.08775999999999999,
+    "FAR_ci": 0.002872782262926044,
+    "FRR": 0.0032863157894736927,
+    "FRR_ci": 0.00023628606981109272,
+    "review_rate": 0.040463000000000006,
+    "review_rate_ci": 0.0011064978489804486,
+    "callback_rate": 0.176841,
+    "callback_rate_ci": 0.0014667108348736483
+  },
+  "S5_aasist_df|P3_risk_based_max": {
+    "FAR": 0.1682,
+    "FAR_ci": 0.004221657593892802,
+    "FRR": 0.003146315789473708,
+    "FRR_ci": 0.00034550706463760825,
+    "review_rate": 0.051971,
+    "review_rate_ci": 0.00038982614196213526,
+    "callback_rate": 0.18442599999999998,
+    "callback_rate_ci": 0.001124009433361889
+  },
+  "S5_aasist_df|A1_no_callback": {
+    "FAR": 0.08686,
+    "FAR_ci": 0.003348581571396814,
+    "FRR": 0.011946315789473671,
+    "FRR_ci": 0.0003563682993207917,
+    "review_rate": 0.20641500000000002,
+    "review_rate_ci": 0.001415360804035878,
+    "callback_rate": 0.0,
+    "callback_rate_ci": 0.0
+  },
+  "S5_aasist_df|A2_no_liveness": {
+    "FAR": 0.29376,
+    "FAR_ci": 0.0061009814737239465,
+    "FRR": 0.0032189473684210547,
+    "FRR_ci": 0.0002682008885855725,
+    "review_rate": 0.05523,
+    "review_rate_ci": 0.0007152782181849749,
+    "callback_rate": 0.19126300000000002,
+    "callback_rate_ci": 0.0014559245033664066
+  },
+  "S5_aasist_df|A3_no_review": {
+    "FAR": 0.01626,
+    "FAR_ci": 0.0015597593168303217,
+    "FRR": 0.02548105263157894,
+    "FRR_ci": 0.0007594981540422918,
+    "review_rate": 0.0,
+    "review_rate_ci": 0.0,
+    "callback_rate": 0.176841,
+    "callback_rate_ci": 0.0014667108348736483
+  },
+  "S6_aasist_df_liveness_bypass|P0_audio_threshold": {
+    "FAR": 0.16804000000000002,
+    "FAR_ci": 0.005685682353916776,
+    "FRR": 0.1659336842105263,
+    "FRR_ci": 0.0006846031642853744,
+    "review_rate": 0.0,
+    "review_rate_ci": 0.0,
+    "callback_rate": 0.0,
+    "callback_rate_ci": 0.0
+  },
+  "S6_aasist_df_liveness_bypass|P1_fusion_threshold": {
+    "FAR": 0.5513600000000001,
+    "FAR_ci": 0.00783951289545767,
+    "FRR": 0.05673473684210526,
+    "FRR_ci": 0.0008180936097280608,
+    "review_rate": 0.0,
+    "review_rate_ci": 0.0,
+    "callback_rate": 0.0,
+    "callback_rate_ci": 0.0
+  },
+  "S6_aasist_df_liveness_bypass|P2_risk_based": {
+    "FAR": 0.42218,
+    "FAR_ci": 0.008072439539484288,
+    "FRR": 0.0031347368421052344,
+    "FRR_ci": 0.0001540670472683842,
+    "review_rate": 0.05322400000000001,
+    "review_rate_ci": 0.001042030955834179,
+    "callback_rate": 0.192394,
+    "callback_rate_ci": 0.0008201846291803318
+  },
+  "S6_aasist_df_liveness_bypass|P3_risk_based_max": {
+    "FAR": 0.36483999999999994,
+    "FAR_ci": 0.005643496052046621,
+    "FRR": 0.0030831578947368545,
+    "FRR_ci": 0.00011757685458624332,
+    "review_rate": 0.054118,
+    "review_rate_ci": 0.00042811757197455344,
+    "callback_rate": 0.190975,
+    "callback_rate_ci": 0.0012626645363964187
+  },
+  "S6_aasist_df_liveness_bypass|A1_no_callback": {
+    "FAR": 0.40432000000000007,
+    "FAR_ci": 0.009570644290186184,
+    "FRR": 0.011956842105263155,
+    "FRR_ci": 0.0002789642232513619,
+    "review_rate": 0.21899300000000005,
+    "review_rate_ci": 0.0013943767840123272,
+    "callback_rate": 0.0,
+    "callback_rate_ci": 0.0
+  },
+  "S6_aasist_df_liveness_bypass|A2_no_liveness": {
+    "FAR": 0.28834,
+    "FAR_ci": 0.006800647107010609,
+    "FRR": 0.003185263157894713,
+    "FRR_ci": 0.00013912188027738747,
+    "review_rate": 0.055223999999999995,
+    "review_rate_ci": 0.0006449395723085429,
+    "callback_rate": 0.190618,
+    "callback_rate_ci": 0.0018920541436737246
+  },
+  "S6_aasist_df_liveness_bypass|A3_no_review": {
+    "FAR": 0.2953,
+    "FAR_ci": 0.008200154356086738,
+    "FRR": 0.02520947368421054,
+    "FRR_ci": 0.0009515704598319733,
+    "review_rate": 0.0,
+    "review_rate_ci": 0.0,
+    "callback_rate": 0.192394,
+    "callback_rate_ci": 0.0008201846291803318
+  },
+  "matched": {
+    "P0": 0.7842,
+    "P1": 0.32554
+  }
+}

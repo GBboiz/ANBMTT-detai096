@@ -1,0 +1,32 @@
+{
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "n_dev_genuine": 100000,
+  "n_eval": 200000,
+  "attack_prevalence": 0.05,
+  "eer_audio_seen": 0.0926,
+  "eer_audio_unseen": 0.2348,
+  "eer_liveness": 0.1,
+  "context_shift": 0.5,
+  "w_context": 0.5,
+  "callback_genuine_pass": 0.97,
+  "callback_attacker_pass": 0.05,
+  "review_genuine_approve": 0.95,
+  "review_attack_catch": {
+    "default": 0.8,
+    "weak": 0.5
+  },
+  "q_callback": 0.8,
+  "q_review": 0.98,
+  "q_reject": 0.998,
+  "review_minutes_per_case": 3.0,
+  "total_seconds": 2.2522204090000173,
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "cpu": "x86_64"
+}
