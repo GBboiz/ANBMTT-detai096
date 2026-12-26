@@ -7,6 +7,7 @@ Trường Đại học Tài nguyên và Môi trường TP.HCM — Khoa Công ngh
 |---|---|
 | Sinh viên | Phạm Gia Bảo — MSSV 1150080043 — Lớp 11_ĐH_CNPM1 |
 | Giảng viên hướng dẫn | ThS. Phạm Trọng Huynh |
+| Repository | https://github.com/GBboiz/ANBMTT-detai096 |
 | Notebook Colab | https://colab.research.google.com/drive/1DxIofI2Oz9m0xs1DgOsAkb232JlfEX5v |
 
 ## Tóm tắt
@@ -52,7 +53,7 @@ ANBMTT-detai096/
 │  ├─ simulation/                # config.json, raw_results.csv, summary.csv, sweep.json, aasist_workflow.json
 │  └─ tables/DT096_Ket_Qua_Tong_Hop.xlsx
 ├─ figures/                      # 17 hình dùng trong báo cáo
-└─ docs/                         # phiếu tái lập, bảng ánh xạ paper, báo cáo Word, slide, nội dung thuyết trình
+└─ docs/                         # phiếu tái lập, bảng ánh xạ paper, báo cáo Word (.docx), slide (.pptx)
 ```
 
 ## Cài đặt và chạy
@@ -98,7 +99,9 @@ Mở `notebooks/Deepfake_PhamGiaBao.ipynb` trên Colab, chọn *Runtime → Chan
 - [Phiếu tái lập bài báo](docs/PHIEU_TAI_LAP.md)
 - [Bảng ánh xạ kết quả với bài báo](docs/BANG_ANH_XA_PAPER.md)
 - [Bảng tổng hợp kết quả (Excel)](results/tables/DT096_Ket_Qua_Tong_Hop.xlsx)
-- Báo cáo, slide và nội dung thuyết trình trong thư mục `docs/`
+- [Báo cáo Word (.docx)](docs/1150080043_PhamGiaBao_ATBMHTTT.docx)
+- [Slide thuyết trình (.pptx)](docs/1150080043_PhamGiaBao_ATBMHTTT.pptx)
+- [Notebook thực nghiệm AASIST](notebooks/Deepfake_PhamGiaBao.ipynb)
 
 ## Dữ liệu và giấy phép
 
