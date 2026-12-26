@@ -1,0 +1,11 @@
+{
+  "platform": "Google Colab",
+  "gpu": "Tesla T4",
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "aasist_commit": "a04c9863f63d44471dde8a6abcb3b082b07cd1d1",
+  "weights_sha256": "51d2d9cf0738172f61e2a384ec50a54a55363240f67c971ed55a92435bc1a1c0",
+  "weights_size_mb": 1.22,
+  "audio_read_seconds_540": 193.29,
+  "processing_seconds_by_seed": {"42": 4.75, "100": 3.86, "2026": 3.84}
+}

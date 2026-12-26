@@ -38,57 +38,76 @@ Trường Đại học Tài nguyên và Môi trường TP.HCM — Khoa Công ngh
 
 ```
 ANBMTT-detai096/
+├─ README.md
+├─ run_all.py                    # chạy lại thống kê + mô phỏng + hình + kiểm thử bằng 1 lệnh
+├─ requirements.txt / requirements-lock.txt
+├─ configs/experiment_config.json
+├─ data/data_manifest.json       # nguồn, commit, kiểm tra chất lượng, chống rò rỉ
 ├─ notebooks/Deepfake_PhamGiaBao.ipynb   # thực nghiệm AASIST trên Colab (có output)
-├─ scripts/
-│  ├─ simulate_workflow.py   # mô phỏng P0–P3, A1–A3, kịch bản S1–S4
-│  ├─ sweep.py               # quét ngưỡng τ1
-│  ├─ aasist_workflow.py     # kịch bản S5–S6 theo điểm đo AASIST
-│  ├─ real_stats.py          # Wilson CI, Fisher, kiểm định nhị thức
-│  └─ make_figures*.py       # vẽ lại các hình trong báo cáo
+├─ src/                          # tiền xử lý âm thanh, quy ước nhãn, chỉ số
+├─ scripts/                      # real_stats, simulate_workflow, sweep, aasist_workflow, make_figures*
+├─ tests/test_pipeline.py        # 13 kiểm thử unit / integration / negative
 ├─ results/
-│  ├─ aasist_df/real_stats.json
-│  └─ simulation/            # config.json, raw_results.csv, summary.csv, sweep.json, aasist_workflow.json
-├─ figures/                  # hình dùng trong báo cáo
-├─ docs/                     # báo cáo Word, slide, nội dung thuyết trình
-└─ requirements.txt
+│  ├─ aasist_df/                 # summary_3seeds.csv, real_stats.json, environment.json
+│  ├─ simulation/                # config.json, raw_results.csv, summary.csv, sweep.json, aasist_workflow.json
+│  └─ tables/DT096_Ket_Qua_Tong_Hop.xlsx
+├─ figures/                      # 17 hình dùng trong báo cáo
+└─ docs/                         # phiếu tái lập, bảng ánh xạ paper, báo cáo Word, slide, nội dung thuyết trình
 ```
 
-## Chạy lại từ đầu
+## Cài đặt và chạy
 
-**1. Thực nghiệm AASIST (Google Colab, GPU T4)**
+**Yêu cầu:** Python ≥ 3.9 (đã kiểm tra với 3.13). Phần mô phỏng chỉ cần CPU, chạy khoảng 10 giây.
 
-Mở `notebooks/Deepfake_PhamGiaBao.ipynb` trên Colab, chọn *Runtime → Change runtime type → T4 GPU*, rồi chạy lần lượt các ô. Notebook sẽ:
-
-- đọc nhãn ASVspoof 2021 DF từ Hugging Face ở commit cố định `89e8ad0bd2819f09b65aee839c58885b1414c0f2` bằng DuckDB (không tải audio khi thống kê);
-- kiểm tra mã thiếu, mã lặp, giá trị nhãn;
-- lấy mẫu theo shard 19/39/59 và seed 42/100/2026, lưu manifest **trước** khi suy luận;
-- tải AASIST tại commit `a04c9863f63d44471dde8a6abcb3b082b07cd1d1`, kiểm tra SHA-256 trọng số `51d2d9cf…c1a1c0`;
-- lưu dự đoán, ma trận nhầm lẫn và bảng chỉ số vào Google Drive.
-
-**2. Thống kê và mô phỏng (máy tính cá nhân, chỉ cần CPU)**
-
-Chạy từ thư mục gốc của repo:
+**Bước 1 — Tạo môi trường ảo và cài thư viện**
 
 ```bash
+# macOS / Linux
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-python scripts/real_stats.py          # khoảng tin cậy và kiểm định cho kết quả AASIST
-python scripts/simulate_workflow.py   # 7 chính sách × 4 kịch bản × 5 seed
-python scripts/sweep.py               # quét ngưỡng τ1
-python scripts/aasist_workflow.py     # kịch bản S5, S6
-python scripts/make_figures.py        # vẽ lại hình (cần chạy 3 lệnh trên trước)
-python scripts/make_figures_2.py
+
+# Windows
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
 ```
 
-Toàn bộ phần mô phỏng chạy trong khoảng 10 giây trên CPU.
+**Bước 2 — Chạy toàn bộ bằng 1 lệnh**
+
+```bash
+python run_all.py
+```
+
+Lệnh này lần lượt chạy thống kê kết quả AASIST (Wilson CI, Fisher), mô phỏng workflow (7 chính sách × 6 kịch bản × 5 seed), quét ngưỡng, vẽ lại hình và chạy kiểm thử.
+
+**Bước 3 — Chỉ chạy kiểm thử**
+
+```bash
+python -m pytest -q
+```
+
+Bộ kiểm thử gồm: tiền xử lý âm thanh (lặp/cắt 64.600 mẫu, mono, lấy mẫu lại), kiểm thử âm tính (âm thanh rỗng, NaN, vô hạn, argmax sai), đổi quy ước nhãn, chỉ số khớp output notebook, Wilson CI, thứ tự ngưỡng và FRR thiết kế của workflow.
+
+**Thực nghiệm AASIST (Google Colab, GPU T4)**
+
+Mở `notebooks/Deepfake_PhamGiaBao.ipynb` trên Colab, chọn *Runtime → Change runtime type → T4 GPU*, rồi chạy lần lượt các ô. Notebook đọc nhãn ASVspoof 2021 DF ở commit `89e8ad0b…` bằng DuckDB, kiểm tra mã thiếu/lặp, lấy mẫu theo shard 19/39/59 và seed 42/100/2026, lưu manifest **trước** khi suy luận, kiểm tra SHA-256 trọng số AASIST, rồi lưu dự đoán và ma trận nhầm lẫn vào Google Drive.
+
+## Tài liệu kèm theo
+
+- [Phiếu tái lập bài báo](docs/PHIEU_TAI_LAP.md)
+- [Bảng ánh xạ kết quả với bài báo](docs/BANG_ANH_XA_PAPER.md)
+- [Bảng tổng hợp kết quả (Excel)](results/tables/DT096_Ket_Qua_Tong_Hop.xlsx)
+- Báo cáo, slide và nội dung thuyết trình trong thư mục `docs/`
 
 ## Dữ liệu và giấy phép
 
 - **ASVspoof 2021** — © ASVspoof consortium, giấy phép Open Data Commons Attribution. Nguồn chính thức: https://www.asvspoof.org/index2021.html. Bản dùng trong đề tài: https://huggingface.co/datasets/SpeechAntiSpoofingBenchmarks/ASVspoof2021_DF (do máy chủ chính thức trả về lỗi 503 khi thực nghiệm). Repo **không** chứa file âm thanh.
 - **AASIST** — Clova AI Research (NAVER), giấy phép MIT: https://github.com/clovaai/aasist
 
-## An toàn và đạo đức
+## Bảo mật và đạo đức
 
-Chỉ dùng dữ liệu và mô hình công khai; không sinh hay huấn luyện mô hình tạo deepfake; không thu thập giọng nói hay khuôn mặt người thật; không quét hay tấn công hệ thống thật. Các đường tấn công chỉ được mô hình hóa ở mức xác suất trong mô phỏng.
+Chỉ dùng dữ liệu và mô hình công khai; không sinh hay huấn luyện mô hình tạo deepfake; không thu thập giọng nói hay khuôn mặt người thật; không quét hay tấn công hệ thống thật. Các đường tấn công chỉ được mô hình hóa ở mức xác suất trong mô phỏng. Repo không chứa token, mật khẩu hay dữ liệu cá nhân.
 
 ## Tài liệu tham khảo chính
 

@@ -1,0 +1,36 @@
+{
+  "de_tai": "DT096 - Nhận diện deepfake trong quy trình xác minh danh tính đa kênh",
+  "detector": {
+    "model": "AASIST",
+    "source": "https://github.com/clovaai/aasist",
+    "commit": "a04c9863f63d44471dde8a6abcb3b082b07cd1d1",
+    "weights": "models/weights/AASIST.pth",
+    "weights_sha256": "51d2d9cf0738172f61e2a384ec50a54a55363240f67c971ed55a92435bc1a1c0",
+    "nb_samp": 64600,
+    "sample_rate": 16000,
+    "decision": "argmax, không hiệu chỉnh ngưỡng",
+    "label_mapping": "y_dataset = 1 - argmax (AASIST: 0 = giả, 1 = thật)"
+  },
+  "sampling": {
+    "subset": "eval",
+    "shards": [19, 39, 59],
+    "seeds": [42, 100, 2026],
+    "samples_per_class_per_seed_per_shard": 30,
+    "disjoint_across_seeds": true,
+    "pilot_runs": [{"seed": 42, "shard": 0, "n": 10}, {"seed": 42, "shard": 0, "n": 200}]
+  },
+  "simulation": {
+    "seeds": [11, 22, 33, 44, 55],
+    "n_dev_genuine": 100000,
+    "n_eval": 200000,
+    "attack_prevalence": 0.05,
+    "eer_audio_seen": 0.0926,
+    "eer_audio_unseen": 0.2348,
+    "eer_audio_aasist_measured": 0.1674,
+    "eer_liveness": 0.10,
+    "callback_pass": {"genuine": 0.97, "attacker": 0.05},
+    "review": {"genuine_approve": 0.95, "attack_catch": 0.80, "attack_catch_weak": 0.50},
+    "threshold_quantiles": {"tau1": 0.80, "tau2": 0.98, "tau3": 0.998},
+    "review_minutes_per_case": 3.0
+  }
+}

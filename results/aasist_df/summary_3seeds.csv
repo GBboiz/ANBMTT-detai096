@@ -1,0 +1,4 @@
+seed,samples,accuracy_pct,precision_fake_pct,recall_fake_pct,f1_fake_pct,fake_missed_pct,real_flagged_pct,processing_seconds
+42,180,80.00,77.00,85.56,81.05,14.44,25.56,4.75
+100,180,83.89,80.81,88.89,84.66,11.11,21.11,3.86
+2026,180,84.44,81.63,88.89,85.11,11.11,20.00,3.84

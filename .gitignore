@@ -5,3 +5,4 @@ __pycache__/
 *.wav
 *.tar.gz
 .env
+.venv/

@@ -1,0 +1,29 @@
+{
+  "dataset_name": "ASVspoof 2021 Speech Deepfake (DF)",
+  "official_source": "https://www.asvspoof.org/index2021.html",
+  "official_download_attempt": "DF-keys-full.tar.gz trả về HTTP 503 (2 lần thử, 12/2026)",
+  "distribution_used": "https://huggingface.co/datasets/SpeechAntiSpoofingBenchmarks/ASVspoof2021_DF",
+  "revision": "89e8ad0bd2819f09b65aee839c58885b1414c0f2",
+  "files": {"parquet_total": 81, "test_shards": 80, "labels_file": "data/labels.parquet"},
+  "license": "Open Data Commons Attribution License (ghi nguồn ASVspoof consortium)",
+  "label_convention": {"0": "bonafide (thật)", "1": "spoof (giả)"},
+  "quality_audit": {
+    "total_labels": 611829,
+    "missing_ids": 0,
+    "duplicate_ids": 0,
+    "labels_outside_0_1": 0,
+    "spoof": 589212, "spoof_pct": 96.30,
+    "bonafide": 22617, "bonafide_pct": 3.70
+  },
+  "subsets": {
+    "eval": {"spoof": 519059, "bonafide": 14869, "total": 533928},
+    "progress": {"spoof": 53557, "bonafide": 5768, "total": 59325},
+    "hidden": {"spoof": 16596, "bonafide": 1980, "total": 18576}
+  },
+  "anti_leakage": [
+    "Trọng số AASIST chỉ huấn luyện trên ASVspoof 2019 LA, không tinh chỉnh trên DF 2021",
+    "Quyết định argmax, không chọn ngưỡng trên mẫu đánh giá",
+    "Manifest lưu trước khi suy luận; 540 mẫu không trùng mã giữa 3 seed"
+  ],
+  "privacy_and_ethics": "Chỉ dữ liệu công khai; repo không chứa file âm thanh; không thu thập giọng nói người thật."
+}
